@@ -100,7 +100,7 @@ public struct GoalTrendBars: View {
     }
 }
 
-private struct HorizontalLine: Shape {
+struct HorizontalLine: Shape {
     func path(in rect: CGRect) -> Path {
         Path { p in
             p.move(to: CGPoint(x: rect.minX, y: rect.midY))

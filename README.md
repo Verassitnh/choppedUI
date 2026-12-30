@@ -1,12 +1,12 @@
 # ChoppedUI
 
-The SwiftUI component library behind [Chopped: Time Tracker](https://github.com/Verassitnh/chopped).
+The shared SwiftUI component library behind [Chopped: Time Tracker](https://github.com/Verassitnh/chopped) and [Hulk](https://github.com/Verassitnh/hulk).
 
 | Cards | Controls | Charts |
 |---|---|---|
 | <img src="docs/images/cards.png" width="260" alt="Tracker cards"> | <img src="docs/images/controls.png" width="260" alt="Buttons, pickers and form rows"> | <img src="docs/images/charts.png" width="260" alt="Charts"> |
 
-Components take plain values (names, colors, seconds, closures). They know nothing about Chopped's store, sync, App Intents or ActivityKit, so they work the same in the app, its widgets and Live Activities.
+Components take plain values (names, colors, seconds, closures). They know nothing about any app's store, sync, App Intents or ActivityKit, so they work the same in every app, its widgets and Live Activities. A change that one app needs goes in as a new component or an extra parameter with a default, so the other apps keep looking the same.
 
 ## Install
 
@@ -33,11 +33,11 @@ Geist, Geist Mono and Geist Pixel ship inside the package and register themselve
 | `Foundations` | `CH` and `ChartColor` tokens, `TrackerColor` palette, `Fmt` time formats, `Motion`, `.geist()` / `.geistMono()` / `.geistPixel()` text styles |
 | `Glyphs` | `Glyph` and `GlyphView`, drawn from SVG paths |
 | `Buttons` | `PlayButton`, `StopButton`, `SwapButton`, `CardActionButton`, `BreakSwitchControl`, `GlassCircleButton`, `GlassStopButton`, `CircleIconButton`, `BackButton`, `PrimaryButton`, `BlockButton`, `LinkButton`, `CapsButton`, `GlassPill`, `ChevronPill`, `.pressScale` |
-| `Controls` | `SegmentedPicker`, `GlyphPicker`, `ColorSwatchPicker`, `MinuteWheel`, `ReadoutStepper`, `InlineStepper`, `DurationReadout` |
-| `Cards` | `TrackerCardView`, `BreakCardView`, `TrackerBezel`, `IconTile`, `SegmentStrip`, `DrainStrip` |
-| `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns` |
+| `Controls` | `SegmentedPicker`, `GlyphPicker`, `ColorSwatchPicker`, `MinuteWheel`, `ReadoutStepper`, `InlineStepper`, `DurationReadout`, `ValueWheel`, `ChatBubble`, `Waveform` |
+| `Cards` | `TrackerCardView`, `BreakCardView`, `TrackerBezel`, `IconTile`, `SegmentStrip`, `DrainStrip`, `MeterCard`, `CheckCard`, `CheckButton`, `ActionCard` |
+| `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns`, `HeroNumber`, `StackBar`, `TargetBars`, `TargetLineChart` |
 | `Sheets` | `.choppedSheet()`, `.edgeToEdgeSheet()`, `SheetHeader`, `SheetHeading`, `SheetGrabber`, `FeatureRow`, `FormGroup`, `FormRow`, `FormToggleRow`, `FormButtonRow`, `FormSectionTitle`, `FormNote` |
-| `Text` | `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState` |
+| `Text` | `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `CheckMark` |
 | `Surfaces` | `GlassSurface`, `LiveTimerText` |
 
 ```swift

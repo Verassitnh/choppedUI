@@ -3,7 +3,7 @@ import SwiftUI
 
 struct ComponentGallery: View {
     enum Page: String, CaseIterable {
-        case cards, controls, charts
+        case cards, controls, charts, counting
     }
 
     let page: Page
@@ -13,6 +13,7 @@ struct ComponentGallery: View {
     @State private var range = "W"
     @State private var minutes = 12
     @State private var showsName = true
+    @State private var weight = 172.0
 
     private static let now = Date(timeIntervalSince1970: 1_793_000_000)
     private static let hour: TimeInterval = 3600
@@ -24,6 +25,7 @@ struct ComponentGallery: View {
             case .cards: cards
             case .controls: controls
             case .charts: charts
+            case .counting: counting
             }
         }
         .padding(20)
@@ -48,6 +50,32 @@ struct ComponentGallery: View {
                         detail: "Daily · 30m · ", goalProgress: 1.2, overBy: 360, actions: actions)
         BreakCardView(trackerName: "Deep Work", start: Self.now.addingTimeInterval(-180),
                       end: Self.now.addingTimeInterval(120), now: Self.now, openSwitcher: {})
+    }
+
+    @ViewBuilder private var counting: some View {
+        HeroNumber("1,838", unit: "kcal")
+        SegmentStrip(fraction: 0.45, accent: TrackerColor.grass.accent, height: 14, planned: 0.4)
+        HStack(spacing: 8) {
+            MeterCard(label: "Protein", value: "114", unit: "g", caption: "left of 180", color: .purple, fraction: 0.37)
+            MeterCard(label: "Carbs", value: "220", unit: "g", caption: "left of 400", color: .orange, fraction: 0.45)
+            MeterCard(label: "Fat", value: "56", unit: "g", caption: "left of 98", color: .pink, fraction: 0.43)
+        }
+        CheckCard(title: "Chicken burrito bowl", glyph: .bowl, color: .grass, value: "774", detail: "Lunch · 48 g protein", checkLabel: "Mark as eaten") {}
+        ActionCard(title: "Make the grocery list", detail: "7 recipes, 35 servings", glyph: .basket, color: .grass) {}
+        CheckRow(title: "Mass shake", note: "Snack", value: "690", isOn: true, accent: TrackerColor.grass.accent) {}
+        CheckRow(title: "Potatoes", value: "2.6 lb", isOn: false, shape: .square, accent: TrackerColor.grass.accent) {}
+        StackBar(parts: [.init(name: "Protein", share: 0.22, color: TrackerColor.purple.accent), .init(name: "Carbs", share: 0.5, color: TrackerColor.orange.accent),
+                         .init(name: "Fat", share: 0.28, color: TrackerColor.pink.accent)], height: 10)
+        ValueWheel(value: $weight, step: 0.2, stepsPerLabel: 5, range: 80...400, label: "Weight") { String(format: "%.0f", $0) }
+        TargetBars(bars: ["M", "T", "W", "T", "F"].enumerated().map { index, day in
+            TargetBar(id: "\(index)", label: day, value: index < 3 ? [3180, 2960, 3240][index] : 0, valueText: "\([3180, 2960, 3240, 0, 0][index])", isSelected: index == 2)
+        }, target: 3200, accent: TrackerColor.grass.accent)
+        TargetLineChart(readings: [172, 172.6, 171.8, 172.9, 173.2, 173.6].enumerated().map { .init(at: Double($0) / 5, value: $1) },
+                        trend: [172, 172.2, 172.4, 172.9, 173.3, 173.8].enumerated().map { .init(at: Double($0) / 5, value: $1) },
+                        target: [.init(at: 0, value: 172), .init(at: 1, value: 174.8)], accent: TrackerColor.grass.accent,
+                        startLabel: "Jan 4", endLabel: "Today") { String(format: "%.0f", $0) }
+        ChatBubble("Had a banana and a handful of almonds after class")
+        Waveform(levels: [0.1, 0.4, 0.9, 0.6, 1, 0.3, 0.7, 0.1], accent: TrackerColor.grass.accent)
     }
 
     @ViewBuilder private var controls: some View {

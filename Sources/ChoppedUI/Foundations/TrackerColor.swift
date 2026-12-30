@@ -23,6 +23,7 @@ public struct TrackerColor: Identifiable, Hashable, Sendable {
     public static let pink = TrackerColor(key: "pink", accentHex: "#F07EB8", tintHex: "#3A1C2C")
     public static let green = withDerivedTint(key: "green", accentHex: "#7CCB8E")
     public static let yellow = withDerivedTint(key: "yellow", accentHex: "#E9C95A")
+    public static let grass = withDerivedTint(key: "grass", accentHex: "#6FD44B")
     public static let breakGreen = withDerivedTint(key: "break", accentHex: "#A3E35B")
 
     public static let picker: [TrackerColor] = [.blue, .teal, .green, .yellow, .orange, .red, .pink, .purple]
