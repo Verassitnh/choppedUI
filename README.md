@@ -26,6 +26,30 @@ Geist, Geist Mono and Geist Pixel ship inside the package and register themselve
 
 `GeistFont.missing` lists any that failed to load.
 
+## The bottom bar
+
+Every app built on ChoppedUI has the same bottom bar. These are rules, not suggestions.
+
+<img src="docs/images/tabBar.png" width="390" alt="Tab icons, outlined and filled">
+
+1. **It is native.** Use SwiftUI's `TabView`, so the system draws the Liquid Glass, the selection and the accessibility. Never build a custom bar, or draw your own background, blur or selection over the native one. ChoppedUI has no bar component on purpose.
+2. **Icons are outlines until selected.** Thin 1.5 pt lines, minimal detail, one idea per icon. Use `TabGlyph`, not SF Symbols.
+3. **The selected icon is filled.** Same shape, filled in, in white. No accent color.
+4. **It moves once when tapped.** Each icon has one small motion (`drop`, `swing`, `pop` or `grow`), under half a second. It never loops, and Reduce Motion turns it off.
+5. **The main action stands apart.** If the app has one, such as Log food, give its tab the `.prominent` role on iOS 27 and `.search` before that. The system then draws it as a separate glass button. Leave it untinted.
+
+`TabLabel` and `.choppedTabBar` do 2 to 4:
+
+```swift
+TabView(selection: $tab) {
+    Tab(value: AppTab.meals) { Meals() } label: { TabLabel("Meals", glyph: .bowl, isSelected: tab == .meals) }
+    Tab(value: AppTab.progress) { Progress() } label: { TabLabel("Progress", glyph: .bars, isSelected: tab == .progress) }
+}
+.choppedTabBar(selection: tab, tabs: [(.meals, .bowl), (.progress, .bars)])
+```
+
+List `tabs` in the order they appear. For a new icon, add a `TabGlyph` on the 24 pt grid: `outline` is always stroked, `solid` is filled when selected, and `cutout` is the detail kept clear inside the fill.
+
 ## What's inside
 
 | Folder | Components |
@@ -37,6 +61,7 @@ Geist, Geist Mono and Geist Pixel ship inside the package and register themselve
 | `Cards` | `TrackerCardView`, `BreakCardView`, `TrackerBezel`, `IconTile`, `SegmentStrip`, `DrainStrip`, `MeterCard`, `CheckCard`, `CheckButton`, `ActionCard` |
 | `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns`, `HeroNumber`, `StackBar`, `TargetBars`, `TargetLineChart` |
 | `Sheets` | `.choppedSheet()`, `.edgeToEdgeSheet()`, `SheetHeader`, `SheetHeading`, `SheetGrabber`, `FeatureRow`, `FormGroup`, `FormRow`, `FormToggleRow`, `FormButtonRow`, `FormSectionTitle`, `FormNote` |
+| `TabBar` | `TabGlyph`, `TabLabel`, `.choppedTabBar()` |
 | `Text` | `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `CheckMark`, `HoldTitle`, `HoldArea` |
 | `Surfaces` | `GlassSurface`, `LiveTimerText` |
 

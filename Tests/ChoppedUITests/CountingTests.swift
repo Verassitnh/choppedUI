@@ -1,5 +1,6 @@
 import SwiftUI
 import Testing
+import UIKit
 @testable import ChoppedUI
 
 @MainActor
@@ -45,5 +46,40 @@ import Testing
         #expect(ValueWheel.detent(near: 172.13, step: 0.2, range: 80...400) == 172.2)
         #expect(ValueWheel.detent(near: 20, step: 0.2, range: 80...400) == 80)
         #expect(ValueWheel.detent(near: 999, step: 0.2, range: 80...400) == 400)
+    }
+}
+
+@MainActor
+@Suite struct TabBarTests {
+    private let glyphs: [TabGlyph] = [.bowl, .bubble, .checkCircle, .bars, .calendar, .bag]
+
+    @Test func selectedIconsAreFilledIn() throws {
+        for glyph in glyphs {
+            let outlined = inkCoverage(glyph.uiImage(isSelected: false)), filled = inkCoverage(glyph.uiImage(isSelected: true))
+            #expect(outlined > 0.03)
+            #expect(filled > outlined * 1.3)
+        }
+    }
+
+    @Test func iconsAreFoundByPositionEvenWhenTheSelectedOneIsDrawnTwice() {
+        #expect(TabVisit.columns([200, 40, 120, 121, 340], isRightToLeft: false) == [40, 120, 200, 340])
+        #expect(TabVisit.columns([200, 40, 120], isRightToLeft: true) == [200, 120, 40])
+    }
+
+    @Test(arguments: [TabGlyph.VisitMotion.drop, .swing, .pop, .grow])
+    func motionsAreShortAndPlayOnce(motion: TabGlyph.VisitMotion) {
+        let animation = TabVisit.animation(motion)
+        #expect(animation.duration <= 0.5)
+        #expect(animation.repeatCount == 0)
+    }
+
+    private func inkCoverage(_ image: UIImage) -> Double {
+        let side = 78
+        var alpha = [UInt8](repeating: 0, count: side * side)
+        alpha.withUnsafeMutableBytes { buffer in
+            let context = CGContext(data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue)
+            if let cgImage = image.cgImage { context?.draw(cgImage, in: CGRect(x: 0, y: 0, width: side, height: side)) }
+        }
+        return Double(alpha.reduce(0) { $0 + Int($1) }) / Double(255 * side * side)
     }
 }

@@ -3,7 +3,7 @@ import SwiftUI
 
 struct ComponentGallery: View {
     enum Page: String, CaseIterable {
-        case cards, controls, charts, counting
+        case cards, controls, charts, counting, tabBar
     }
 
     let page: Page
@@ -26,12 +26,40 @@ struct ComponentGallery: View {
             case .controls: controls
             case .charts: charts
             case .counting: counting
+            case .tabBar: tabBar
             }
         }
         .padding(20)
         .frame(width: 393, alignment: .leading)
         .background(CH.bg)
         .preferredColorScheme(.dark)
+    }
+
+    private static let tabs: [(name: String, glyph: TabGlyph)] = [("Meals", .bowl), ("Chat", .bubble), ("Today", .checkCircle), ("Progress", .bars), ("Plan", .calendar), ("Shop", .bag)]
+
+    private var tabBar: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            tabIcons("Outlined", isSelected: false)
+            tabIcons("Selected, filled", isSelected: true)
+        }
+    }
+
+    private func tabIcons(_ title: String, isSelected: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabelText(title)
+            HStack(spacing: 0) {
+                ForEach(Self.tabs, id: \.name) { tab in
+                    VStack(spacing: 3) {
+                        tab.glyph.image(isSelected: isSelected)
+                        Text(tab.name).geist(11, .semibold, lineHeight: 14)
+                    }
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .padding(.vertical, 10)
+            .background(CH.raised, in: Capsule())
+        }
     }
 
     private var actions: TrackerCardView.Actions {
@@ -166,4 +194,5 @@ struct ComponentGallery: View {
 #Preview("Cards") { ScrollView { ComponentGallery(page: .cards) }.background(CH.bg) }
 #Preview("Controls") { ScrollView { ComponentGallery(page: .controls) }.background(CH.bg) }
 #Preview("Charts") { ScrollView { ComponentGallery(page: .charts) }.background(CH.bg) }
+#Preview("Tab bar") { ComponentGallery(page: .tabBar) }
 #endif
