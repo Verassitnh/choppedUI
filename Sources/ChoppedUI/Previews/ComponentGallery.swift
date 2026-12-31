@@ -3,7 +3,7 @@ import SwiftUI
 
 struct ComponentGallery: View {
     enum Page: String, CaseIterable {
-        case cards, controls, charts, counting, tabBar, texture
+        case cards, controls, charts, counting, tabBar, texture, conversation
     }
 
     let page: Page
@@ -28,12 +28,27 @@ struct ComponentGallery: View {
             case .counting: counting
             case .tabBar: tabBar
             case .texture: texture
+            case .conversation: conversation
             }
         }
         .padding(20)
         .frame(width: 393, alignment: .leading)
         .background(CH.bg)
         .preferredColorScheme(.dark)
+    }
+
+    private var conversation: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            ChatBubble("I ate four glazed donuts")
+            BlurInText("Four of them is **760 calories**. That leaves 1,340 for today:\n- chicken and rice for dinner\n- a shake before bed", animates: false)
+            HStack(spacing: 24) {
+                Drizzle(size: 20)
+                Drizzle(size: 32, color: TrackerColor.blue.accent)
+                Drizzle(size: 48, color: TrackerColor.orange.accent)
+            }
+            Waveform(levels: [0.1, 0.4, 0.9, 0.5, 0.7, 0.3, 0.6, 0.2, 0.1], accent: TrackerColor.blue.accent)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var texture: some View {

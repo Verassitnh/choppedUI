@@ -63,7 +63,8 @@ List `tabs` in the order they appear. For a new icon, add a `TabGlyph` on the 24
 | `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns`, `HeroNumber`, `StackBar`, `TargetBars`, `TargetLineChart` |
 | `Sheets` | `.choppedSheet()`, `.edgeToEdgeSheet()`, `SheetHeader`, `SheetHeading`, `SheetGrabber`, `FeatureRow`, `FormGroup`, `FormRow`, `FormToggleRow`, `FormButtonRow`, `FormSectionTitle`, `FormNote` |
 | `TabBar` | `TabGlyph`, `TabLabel`, `TabCompletion`, `.choppedTabBar()` |
-| `Text` | `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `RowLabel`, `CheckMark`, `HoldTitle`, `HoldArea` |
+| `Loaders` | `Drizzle` |
+| `Text` | `BlurInText`, `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `RowLabel`, `CheckMark`, `HoldTitle`, `HoldArea` |
 | `Surfaces` | `GlassSurface`, `LiveTimerText`, `TexturedSurface`, `TopPanel`, `SurfaceTone`, `GrainOverlay`, `.grainedBackground()` |
 
 ```swift
@@ -87,6 +88,14 @@ Large areas of color can carry a fine film grain, and solid headers a faint diam
 - `TrackerBezel`, `ActionCard`, `CheckCard` and `MeterCard` pick up the grain. `.grainedBackground()` adds it to your own shapes.
 - `TexturedSurface(.indigo)` is the header surface: soft light from the top right, grip and grain. Clip it to the header's shape. It also comes in `.red`, or make a `SurfaceTone`.
 - `TopPanel(.indigo)` is the same surface reaching up under the status bar, with bottom corners that match the screen's own.
+
+### Text that streams in
+
+`BlurInText(text, isComplete: false)` shows text while it is still arriving. Each word fades in from 4 points of blur over 300 ms, at an even pace however the text arrives. It reads `**bold**` and lines that start with `- `. Pass `animates: false` for text that was already there, and use `onFinished` to bring in what follows. With Reduce Motion on, words only fade.
+
+`Drizzle(size: 20)` is the loader to show until the first word. Its pattern and timing come from [loading.dev](https://loading.dev) by Jakub Krehel, [MIT licensed](Sources/ChoppedUI/Resources/Drizzle-MIT.txt).
+
+<img src="docs/images/conversation.png" width="260" alt="A reply whose last words are still coming into focus">
 
 ### Readable secondary text
 
