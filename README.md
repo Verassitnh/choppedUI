@@ -63,7 +63,7 @@ List `tabs` in the order they appear. For a new icon, add a `TabGlyph` on the 24
 | `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns`, `HeroNumber`, `StackBar`, `TargetBars`, `TargetLineChart` |
 | `Sheets` | `.choppedSheet()`, `.edgeToEdgeSheet()`, `SheetHeader`, `SheetHeading`, `SheetGrabber`, `FeatureRow`, `FormGroup`, `FormRow`, `FormToggleRow`, `FormButtonRow`, `FormSectionTitle`, `FormNote` |
 | `TabBar` | `TabGlyph`, `TabLabel`, `TabCompletion`, `.choppedTabBar()` |
-| `Text` | `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `CheckMark`, `HoldTitle`, `HoldArea` |
+| `Text` | `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `RowLabel`, `CheckMark`, `HoldTitle`, `HoldArea` |
 | `Surfaces` | `GlassSurface`, `LiveTimerText`, `TexturedSurface`, `TopPanel`, `SurfaceTone`, `GrainOverlay`, `.grainedBackground()` |
 
 ```swift

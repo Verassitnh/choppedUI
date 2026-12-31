@@ -25,6 +25,44 @@ public struct CheckMark: View {
     }
 }
 
+public struct RowLabel: View {
+    let title: String
+    let note: String?
+    let value: String
+    let isDimmed: Bool
+
+    public init(title: String, note: String? = nil, value: String, isDimmed: Bool = false) {
+        self.title = title
+        self.note = note
+        self.value = value
+        self.isDimmed = isDimmed
+    }
+
+    public var body: some View {
+        HStack(spacing: 12) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    titleText.lineLimit(1)
+                    Spacer(minLength: 0)
+                    noteText
+                }
+                VStack(alignment: .leading, spacing: 1) {
+                    titleText.lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    noteText
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Text(value).geistMono(17, .medium, tracking: -0.04, lineHeight: 22).foregroundStyle(color).lineLimit(1).fixedSize()
+        }
+    }
+
+    private var color: Color { isDimmed ? CH.textSecondary : CH.text }
+    private var titleText: some View { Text(title).geist(16, .medium, lineHeight: 20).foregroundStyle(color).multilineTextAlignment(.leading) }
+    @ViewBuilder private var noteText: some View {
+        if let note { Text(note).geist(13, .medium, lineHeight: 17).foregroundStyle(CH.textSecondary).lineLimit(1) }
+    }
+}
+
 public struct CheckRow: View {
     let title: String
     let note: String?
@@ -48,11 +86,9 @@ public struct CheckRow: View {
         Button(action: toggle) {
             HStack(spacing: 12) {
                 CheckMark(isOn: isOn, shape: shape, accent: accent)
-                Text(title).geist(16, .medium, lineHeight: 20).foregroundStyle(isOn ? CH.textSecondary : CH.text).lineLimit(1)
-                Spacer(minLength: 8)
-                if let note { Text(note).geist(13, .medium, lineHeight: 17).foregroundStyle(CH.textSecondary).lineLimit(1).layoutPriority(-1) }
-                Text(value).geistMono(17, .medium, tracking: -0.04, lineHeight: 22).foregroundStyle(isOn ? CH.textSecondary : CH.text)
+                RowLabel(title: title, note: note, value: value, isDimmed: isOn)
             }
+            .padding(.vertical, 4)
             .frame(minHeight: 48)
             .contentShape(Rectangle())
         }
