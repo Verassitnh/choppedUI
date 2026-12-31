@@ -36,7 +36,7 @@ Every app built on ChoppedUI has the same bottom bar. These are rules, not sugge
 2. **Icons are outlines until selected.** Thin 1.5 pt lines, minimal detail, one idea per icon. Use `TabGlyph`, not SF Symbols.
 3. **The selected icon is filled.** Same shape, filled in, in white. No accent color.
 4. **It moves once when tapped.** Each icon has one small motion (`drop`, `swing`, `pop` or `grow`), under half a second. It never loops, and Reduce Motion turns it off.
-5. **An icon can celebrate once.** When its tab reaches a goal, `TabCompletion` turns the icon into a check in the app's color, and it stays that way until the goal is open again. This is the only color in the bar.
+5. **An icon can celebrate once.** When its tab reaches a goal, `TabCompletion` turns the icon into a filled white check, and it stays that way until the goal is open again.
 6. **The main action stands apart.** If the app has one, such as Log food, give its tab the `.prominent` role on iOS 27 and `.search` before that. The system then draws it as a separate glass button. Leave it untinted.
 
 `TabLabel` and `.choppedTabBar` do 2 to 4:

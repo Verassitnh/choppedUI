@@ -2,14 +2,14 @@ import SwiftUI
 import UIKit
 
 public struct TabCompletion: Hashable, Sendable {
-    public static let none = TabCompletion(progress: 0, color: .blue)
+    public static let none = TabCompletion(progress: 0)
     public static let duration: TimeInterval = 0.62
     private static let steps = 24
 
     let progress: Double
-    let color: TrackerColor
+    let color: Color
 
-    public init(progress: Double, color: TrackerColor) {
+    public init(progress: Double, color: Color = .white) {
         self.progress = (min(max(progress, 0), 1) * Double(Self.steps)).rounded() / Double(Self.steps)
         self.color = color
     }
@@ -47,7 +47,7 @@ public struct TabCompletion: Hashable, Sendable {
             if glyphOpacity > 0 { before.draw(at: .zero, blendMode: .normal, alpha: glyphOpacity) }
             let context = renderer.cgContext, scale = side / TabGlyph.gridSize, radius = Self.discRadius * max(0, discScale)
             context.scaleBy(x: scale, y: scale)
-            context.setFillColor(UIColor(color.accent).cgColor)
+            context.setFillColor(UIColor(color).cgColor)
             context.fillEllipse(in: CGRect(x: 12 - radius, y: 12 - radius, width: 2 * radius, height: 2 * radius))
             guard checkShown > 0 else { return }
             context.setBlendMode(.clear)
