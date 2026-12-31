@@ -36,7 +36,8 @@ Every app built on ChoppedUI has the same bottom bar. These are rules, not sugge
 2. **Icons are outlines until selected.** Thin 1.5 pt lines, minimal detail, one idea per icon. Use `TabGlyph`, not SF Symbols.
 3. **The selected icon is filled.** Same shape, filled in, in white. No accent color.
 4. **It moves once when tapped.** Each icon has one small motion (`drop`, `swing`, `pop` or `grow`), under half a second. It never loops, and Reduce Motion turns it off.
-5. **The main action stands apart.** If the app has one, such as Log food, give its tab the `.prominent` role on iOS 27 and `.search` before that. The system then draws it as a separate glass button. Leave it untinted.
+5. **An icon can celebrate once.** When its tab reaches a goal, `TabCompletion` turns the icon into a check in the app's color, and it stays that way until the goal is open again. This is the only color in the bar.
+6. **The main action stands apart.** If the app has one, such as Log food, give its tab the `.prominent` role on iOS 27 and `.search` before that. The system then draws it as a separate glass button. Leave it untinted.
 
 `TabLabel` and `.choppedTabBar` do 2 to 4:
 
@@ -56,14 +57,14 @@ List `tabs` in the order they appear. For a new icon, add a `TabGlyph` on the 24
 |---|---|
 | `Foundations` | `CH` and `ChartColor` tokens, `TrackerColor` palette, `Fmt` time formats, `Motion`, `.geist()` / `.geistMono()` / `.geistPixel()` text styles |
 | `Glyphs` | `Glyph` and `GlyphView`, drawn from SVG paths |
-| `Buttons` | `PlayButton`, `StopButton`, `SwapButton`, `CardActionButton`, `BreakSwitchControl`, `GlassCircleButton`, `GlassStopButton`, `CircleIconButton`, `BackButton`, `PrimaryButton`, `BlockButton`, `LinkButton`, `CapsButton`, `GlassPill`, `ChevronPill`, `.pressScale` |
+| `Buttons` | `PlayButton`, `StopButton`, `SwapButton`, `CardActionButton`, `BreakSwitchControl`, `GlassCircleButton`, `LiquidGlassButton`, `GlassStopButton`, `CircleIconButton`, `BackButton`, `PrimaryButton`, `BlockButton`, `LinkButton`, `CapsButton`, `GlassPill`, `ChevronPill`, `.pressScale` |
 | `Controls` | `SegmentedPicker`, `GlyphPicker`, `ColorSwatchPicker`, `MinuteWheel`, `ReadoutStepper`, `InlineStepper`, `DurationReadout`, `ValueWheel`, `ChatBubble`, `Waveform` |
 | `Cards` | `TrackerCardView`, `BreakCardView`, `TrackerBezel`, `IconTile`, `SegmentStrip`, `DrainStrip`, `MeterCard`, `CheckCard`, `CheckButton`, `ActionCard` |
 | `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns`, `HeroNumber`, `StackBar`, `TargetBars`, `TargetLineChart` |
 | `Sheets` | `.choppedSheet()`, `.edgeToEdgeSheet()`, `SheetHeader`, `SheetHeading`, `SheetGrabber`, `FeatureRow`, `FormGroup`, `FormRow`, `FormToggleRow`, `FormButtonRow`, `FormSectionTitle`, `FormNote` |
-| `TabBar` | `TabGlyph`, `TabLabel`, `.choppedTabBar()` |
+| `TabBar` | `TabGlyph`, `TabLabel`, `TabCompletion`, `.choppedTabBar()` |
 | `Text` | `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `CheckMark`, `HoldTitle`, `HoldArea` |
-| `Surfaces` | `GlassSurface`, `LiveTimerText` |
+| `Surfaces` | `GlassSurface`, `LiveTimerText`, `GrainOverlay`, `.grainedBackground()` |
 
 ```swift
 import ChoppedUI
@@ -75,6 +76,10 @@ TrackerCardView(name: "Deep Work", glyph: .target, color: .blue,
 ```
 
 The design is dark only, and text sizes are fixed so layouts match the artboards.
+
+### Grain
+
+Large areas of color can carry a fine film grain. It is off by default. Turn it on for a whole app with `.environment(\.surfaceGrain, 0.4)`; `TrackerBezel`, `ActionCard`, `CheckCard` and `MeterCard` follow it, and `.grainedBackground()` adds it to your own shapes.
 
 ### Still frames
 

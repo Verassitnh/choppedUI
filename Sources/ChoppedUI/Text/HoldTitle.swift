@@ -4,12 +4,16 @@ public struct HoldTitle: View {
     let name: String
     let hidden: String
     let isRevealed: Bool
+    let size: CGFloat
+    let color: Color
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    public init(_ name: String, hidden: String, isRevealed: Bool) {
+    public init(_ name: String, hidden: String, isRevealed: Bool, size: CGFloat = 20, color: Color = CH.text) {
         self.name = name
         self.hidden = hidden
         self.isRevealed = isRevealed
+        self.size = size
+        self.color = color
     }
 
     public var body: some View {
@@ -27,8 +31,8 @@ public struct HoldTitle: View {
 
     private func line(_ text: String, isShown: Bool, awayOffset: CGFloat) -> some View {
         Text(text)
-            .geist(20, .semibold, tracking: -0.02, lineHeight: 26)
-            .foregroundStyle(CH.text)
+            .geist(size, .semibold, tracking: -0.02, lineHeight: size * 1.3)
+            .foregroundStyle(color)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .opacity(isShown ? 1 : 0)

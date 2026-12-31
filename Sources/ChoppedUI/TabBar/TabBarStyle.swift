@@ -5,15 +5,17 @@ public struct TabLabel: View {
     let title: String
     let glyph: TabGlyph
     let isSelected: Bool
+    let completion: TabCompletion
 
-    public init(_ title: String, glyph: TabGlyph, isSelected: Bool) {
+    public init(_ title: String, glyph: TabGlyph, isSelected: Bool, completion: TabCompletion = .none) {
         self.title = title
         self.glyph = glyph
         self.isSelected = isSelected
+        self.completion = completion
     }
 
     public var body: some View {
-        Label { Text(title) } icon: { glyph.image(isSelected: isSelected) }
+        Label { Text(title) } icon: { glyph.image(isSelected: isSelected, completion: completion) }
     }
 }
 

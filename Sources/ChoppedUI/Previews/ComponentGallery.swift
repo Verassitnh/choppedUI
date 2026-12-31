@@ -92,7 +92,7 @@ struct ComponentGallery: View {
         CheckCard(title: "Chicken burrito bowl", glyph: .bowl, color: .grass, value: "774", detail: "Lunch · 48 g protein", checkLabel: "Mark as eaten") {}
         ActionCard(title: "Make the grocery list", detail: "7 recipes, 35 servings", glyph: .basket, color: .grass) {}
         CheckRow(title: "Mass shake", note: "Snack", value: "690", isOn: true, accent: TrackerColor.grass.accent) {}
-        CheckRow(title: "Chicken burrito bowl", note: "Lunch", value: "774", isOn: false, accent: TrackerColor.grass.accent, isHighlighted: true, open: {}) {}
+        CheckRow(title: "Chicken burrito bowl", note: "Lunch", value: "774", isOn: false, accent: TrackerColor.grass.accent) {}
         CheckRow(title: "Potatoes", value: "2.6 lb", isOn: false, shape: .square, accent: TrackerColor.grass.accent) {}
         StackBar(parts: [.init(name: "Protein", share: 0.22, color: TrackerColor.purple.accent), .init(name: "Carbs", share: 0.5, color: TrackerColor.orange.accent),
                          .init(name: "Fat", share: 0.28, color: TrackerColor.pink.accent)], height: 10)

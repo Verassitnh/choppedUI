@@ -51,7 +51,7 @@ import UIKit
 
 @MainActor
 @Suite struct TabBarTests {
-    private let glyphs: [TabGlyph] = [.bowl, .bubble, .checkCircle, .bars, .calendar, .bag]
+    private let glyphs: [TabGlyph] = [.bowl, .bubble, .target, .checkCircle, .bars, .calendar, .bag]
 
     @Test func selectedIconsAreFilledIn() throws {
         for glyph in glyphs {
@@ -71,6 +71,12 @@ import UIKit
         let animation = TabVisit.animation(motion)
         #expect(animation.duration <= 0.5)
         #expect(animation.repeatCount == 0)
+    }
+
+    @Test func aCompletedTabStartsAsItsIconAndEndsAsACheck() {
+        let before = TabCompletion(progress: 0.01, color: .blue), after = TabCompletion(progress: 1, color: .blue)
+        #expect(before.glyphOpacity == 1 && before.checkShown == 0)
+        #expect(after.glyphOpacity == 0 && after.checkShown == 1 && after.discScale == 1)
     }
 
     private func inkCoverage(_ image: UIImage) -> Double {

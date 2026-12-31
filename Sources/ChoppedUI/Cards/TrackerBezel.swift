@@ -25,7 +25,7 @@ public struct TrackerBezel<Inner: View, Footer: View>: View {
         VStack(spacing: spacing) {
             inner
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(accent, in: TrackerCardShape.inner)
+                .grainedBackground(accent, in: TrackerCardShape.inner)
             footer.padding(EdgeInsets(top: 0, leading: 19, bottom: 0, trailing: 17))
         }
         .padding(EdgeInsets(top: 5, leading: 5, bottom: bottomPadding, trailing: 5))

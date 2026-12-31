@@ -4,9 +4,9 @@ import UIKit
 public struct TabGlyph: Hashable, Sendable {
     public enum VisitMotion: Hashable, Sendable { case drop, swing, pop, grow }
 
+    static let gridSize: CGFloat = 24
     static let pointSize: CGFloat = 26
     static let strokeWidth: CGFloat = 1.5
-    private static let gridSize: CGFloat = 24
 
     let outline: String
     let solid: String
@@ -22,6 +22,11 @@ public struct TabGlyph: Hashable, Sendable {
 
     @MainActor
     public func image(isSelected: Bool) -> Image { Image(uiImage: uiImage(isSelected: isSelected)) }
+
+    @MainActor
+    public func image(isSelected: Bool, completion: TabCompletion) -> Image {
+        completion.progress > 0 ? Image(uiImage: completion.uiImage(replacing: self, isSelected: isSelected)) : image(isSelected: isSelected)
+    }
 
     @MainActor private static var drawn: [Key: UIImage] = [:]
 
@@ -68,7 +73,8 @@ extension TabGlyph {
     private static let dish = "M3.8 11.2H20.2C20.2 14.9 17.9 18 14.6 19.4H9.4C6.1 18 3.8 14.9 3.8 11.2Z"
     private static let speech = "M7.6 4.6H16.4C18.61 4.6 20.4 6.39 20.4 8.6V13.6C20.4 15.81 18.61 17.6 16.4 17.6H12.2L8.3 20.3C7.77 20.67 7.1 20.29 7.1 19.64V17.57C5.13 17.33 3.6 15.64 3.6 13.6V8.6C3.6 6.39 5.39 4.6 7.6 4.6Z"
     private static let ring = "M12 3.8C16.53 3.8 20.2 7.47 20.2 12C20.2 16.53 16.53 20.2 12 20.2C7.47 20.2 3.8 16.53 3.8 12C3.8 7.47 7.47 3.8 12 3.8Z"
-    private static let tick = "M8.6 12.3L11 14.7L15.6 9.6"
+    private static let bullseye = "M12 8.6C13.88 8.6 15.4 10.12 15.4 12C15.4 13.88 13.88 15.4 12 15.4C10.12 15.4 8.6 13.88 8.6 12C8.6 10.12 10.12 8.6 12 8.6Z"
+    static let tick = "M8.6 12.3L11 14.7L15.6 9.6"
     private static let columns = column(x: 3.8, top: 13.8) + column(x: 10.1, top: 9.2) + column(x: 16.4, top: 4.6)
 
     private static func column(x: Double, top: Double) -> String {
@@ -82,5 +88,6 @@ extension TabGlyph {
     public static let bars = TabGlyph(outline: columns, solid: columns, motion: .grow)
     public static let bubble = TabGlyph(outline: speech, solid: speech, cutout: "M9 10H15M9 13.2H12.8", motion: .pop)
     public static let checkCircle = TabGlyph(outline: ring + tick, solid: ring, cutout: tick, motion: .pop)
+    public static let target = TabGlyph(outline: ring + bullseye, solid: ring, cutout: bullseye, motion: .pop)
     public static let plus = TabGlyph(outline: "M12 5V19M5 12H19", solid: "", motion: .pop)
 }

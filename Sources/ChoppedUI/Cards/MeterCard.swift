@@ -32,7 +32,7 @@ public struct MeterCard: View {
             .minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(EdgeInsets(top: 9, leading: 12, bottom: 10, trailing: 8))
-            .background(color.accent, in: TrackerCardShape.inner)
+            .grainedBackground(color.accent, in: TrackerCardShape.inner)
             SegmentStrip(count: 10, fraction: fraction, accent: color.accent).padding(.horizontal, 10)
         }
         .padding(EdgeInsets(top: 5, leading: 5, bottom: 12, trailing: 5))
