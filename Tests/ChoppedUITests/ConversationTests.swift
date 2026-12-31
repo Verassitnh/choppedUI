@@ -30,8 +30,11 @@ import Testing
         #expect(BlurInText.wordsAtOnce(waiting: 300) == 10)
     }
 
-    @Test func drizzleFallsAndFades() {
-        #expect((0..<10).map { Drizzle.opacity(firstBeat: 0, at: $0) }.map { ($0 * 100).rounded() } == [100, 82, 64, 46, 28, 10, 10, 10, 10, 10])
-        #expect(Drizzle.opacity(firstBeat: 6, at: 16) == 1)
+    @Test func theLoopNeverBreaksWhereItStartsOver() {
+        for step in 0..<100 {
+            let pieces = LoopLoader.pieces(at: Double(step) / 100)
+            #expect(abs(pieces.map { $0.upperBound - $0.lowerBound }.reduce(0, +) - LoopLoader.dash) < 1e-9)
+            #expect(pieces.allSatisfy { $0.lowerBound >= 0 && $0.upperBound <= 1 })
+        }
     }
 }

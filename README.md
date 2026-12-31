@@ -63,7 +63,7 @@ List `tabs` in the order they appear. For a new icon, add a `TabGlyph` on the 24
 | `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns`, `HeroNumber`, `StackBar`, `TargetBars`, `TargetLineChart` |
 | `Sheets` | `.choppedSheet()`, `.edgeToEdgeSheet()`, `SheetHeader`, `SheetHeading`, `SheetGrabber`, `FeatureRow`, `FormGroup`, `FormRow`, `FormToggleRow`, `FormButtonRow`, `FormSectionTitle`, `FormNote` |
 | `TabBar` | `TabGlyph`, `TabLabel`, `TabCompletion`, `.choppedTabBar()` |
-| `Loaders` | `Drizzle` |
+| `Loaders` | `LoopLoader` |
 | `Text` | `BlurInText`, `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `RowLabel`, `CheckMark`, `HoldTitle`, `HoldArea` |
 | `Surfaces` | `GlassSurface`, `LiveTimerText`, `TexturedSurface`, `TopPanel`, `SurfaceTone`, `GrainOverlay`, `.grainedBackground()` |
 
@@ -93,7 +93,7 @@ Large areas of color can carry a fine film grain, and solid headers a faint diam
 
 `BlurInText(text, isComplete: false)` shows text while it is still arriving. Each word fades in from 4 points of blur over 300 ms, at an even pace however the text arrives. It reads `**bold**` and lines that start with `- `. Pass `animates: false` for text that was already there, and use `onFinished` to bring in what follows. With Reduce Motion on, words only fade.
 
-`Drizzle(size: 20)` is the loader to show until the first word. Its pattern and timing come from [loading.dev](https://loading.dev) by Jakub Krehel, [MIT licensed](Sources/ChoppedUI/Resources/Drizzle-MIT.txt).
+`LoopLoader(size: 24)` is the loader to show until the first word: a line running around a figure eight. Its shape and timing are Loop from [loading.dev](https://loading.dev) by Jakub Krehel, [MIT licensed](Sources/ChoppedUI/Resources/Loop-MIT.txt).
 
 <img src="docs/images/conversation.png" width="260" alt="A reply whose last words are still coming into focus">
 

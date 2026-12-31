@@ -42,9 +42,9 @@ struct ComponentGallery: View {
             ChatBubble("I ate four glazed donuts")
             BlurInText("Four of them is **760 calories**. That leaves 1,340 for today:\n- chicken and rice for dinner\n- a shake before bed", animates: false)
             HStack(spacing: 24) {
-                Drizzle(size: 20)
-                Drizzle(size: 32, color: TrackerColor.blue.accent)
-                Drizzle(size: 48, color: TrackerColor.orange.accent)
+                LoopLoader(size: 20)
+                LoopLoader(size: 32, color: TrackerColor.blue.accent)
+                LoopLoader(size: 48, color: TrackerColor.orange.accent)
             }
             Waveform(levels: [0.1, 0.4, 0.9, 0.5, 0.7, 0.3, 0.6, 0.2, 0.1], accent: TrackerColor.blue.accent)
         }
