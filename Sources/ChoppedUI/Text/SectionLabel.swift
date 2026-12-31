@@ -33,7 +33,7 @@ public struct SectionLabelText: View {
     public var body: some View {
         Text(text.uppercased())
             .geistMono(11, .medium, tracking: 0.08, lineHeight: 14)
-            .foregroundStyle(CH.textTertiary)
+            .foregroundStyle(.sectionLabel)
             .lineLimit(1)
     }
 }

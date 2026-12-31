@@ -3,7 +3,7 @@ import SwiftUI
 
 struct ComponentGallery: View {
     enum Page: String, CaseIterable {
-        case cards, controls, charts, counting, tabBar
+        case cards, controls, charts, counting, tabBar, texture
     }
 
     let page: Page
@@ -27,12 +27,28 @@ struct ComponentGallery: View {
             case .charts: charts
             case .counting: counting
             case .tabBar: tabBar
+            case .texture: texture
             }
         }
         .padding(20)
         .frame(width: 393, alignment: .leading)
         .background(CH.bg)
         .preferredColorScheme(.dark)
+    }
+
+    private var texture: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            ForEach(["Indigo", "Red"], id: \.self) { name in
+                HeroNumber("3,194", unit: "kcal", color: .black, unitColor: .black).padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                    .background { TexturedSurface(name == "Red" ? .red : .indigo).clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous)) }
+            }
+            HStack(spacing: 8) {
+                MeterCard(label: "Protein", value: "114", unit: "g", caption: "left of 180", color: .purple, fraction: 0.4)
+                MeterCard(label: "Carbs", value: "220", unit: "g", caption: "left of 400", color: .orange, fraction: 0.5)
+            }
+        }
+        .environment(\.surfaceGrain, 0.16)
+        .environment(\.hasReadableSecondaryText, true)
     }
 
     private static let tabs: [(name: String, glyph: TabGlyph)] = [("Meals", .bowl), ("Chat", .bubble), ("Today", .checkCircle), ("Progress", .bars), ("Plan", .calendar), ("Shop", .bag)]
@@ -194,5 +210,6 @@ struct ComponentGallery: View {
 #Preview("Cards") { ScrollView { ComponentGallery(page: .cards) }.background(CH.bg) }
 #Preview("Controls") { ScrollView { ComponentGallery(page: .controls) }.background(CH.bg) }
 #Preview("Charts") { ScrollView { ComponentGallery(page: .charts) }.background(CH.bg) }
+#Preview("Texture") { ComponentGallery(page: .texture) }
 #Preview("Tab bar") { ComponentGallery(page: .tabBar) }
 #endif

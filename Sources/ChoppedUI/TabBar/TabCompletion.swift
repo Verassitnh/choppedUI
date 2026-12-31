@@ -2,15 +2,19 @@ import SwiftUI
 import UIKit
 
 public struct TabCompletion: Hashable, Sendable {
+    public enum Mark: Hashable, Sendable { case check, cross }
+
     public static let none = TabCompletion(progress: 0)
     public static let duration: TimeInterval = 0.62
     private static let steps = 24
 
     let progress: Double
+    let mark: Mark
     let color: Color
 
-    public init(progress: Double, color: Color = .white) {
+    public init(progress: Double, mark: Mark = .check, color: Color = .white) {
         self.progress = (min(max(progress, 0), 1) * Double(Self.steps)).rounded() / Double(Self.steps)
+        self.mark = mark
         self.color = color
     }
 
@@ -54,7 +58,7 @@ public struct TabCompletion: Hashable, Sendable {
             context.setLineWidth(Self.checkWidth)
             context.setLineCap(.round)
             context.setLineJoin(.round)
-            context.addPath(SVGPath.parse(TabGlyph.tick).trimmedPath(from: 0, to: checkShown).cgPath)
+            context.addPath(SVGPath.parse(mark == .check ? TabGlyph.tick : TabGlyph.cross).trimmedPath(from: 0, to: checkShown).cgPath)
             context.strokePath()
         }.withRenderingMode(.alwaysOriginal)
         Self.drawn[key] = image

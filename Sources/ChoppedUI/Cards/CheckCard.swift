@@ -25,7 +25,7 @@ public struct CheckCard: View {
                 VStack(alignment: .leading, spacing: 5) {
                     CardTitle(name: title, glyph: glyph)
                     Text(value).geistPixel(46, lineHeight: 42).foregroundStyle(CH.onAccent)
-                    Text(detail).geist(13, .medium, lineHeight: 17).foregroundStyle(CH.onAccentSecondary).lineLimit(1)
+                    Text(detail).geist(13, .medium, lineHeight: 17).foregroundStyle(.secondaryOnAccent).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .combine)
@@ -83,7 +83,7 @@ public struct ActionCard: View {
                     IconTile(glyph: glyph)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(title).geist(18, .semibold, tracking: -0.015, lineHeight: 22).foregroundStyle(CH.onAccent)
-                        Text(detail).geist(13, .medium, lineHeight: 17).foregroundStyle(CH.onAccentSecondary)
+                        Text(detail).geist(13, .medium, lineHeight: 17).foregroundStyle(.secondaryOnAccent)
                     }
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)

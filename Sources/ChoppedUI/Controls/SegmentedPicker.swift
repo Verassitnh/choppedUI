@@ -59,7 +59,7 @@ public struct SegmentedPicker<Option: Hashable>: View {
         return Button { onSelect(option) } label: {
             Text(title(option))
                 .geistMono(style.fontSize, isSelected ? .semibold : .medium, tracking: style.tracking, lineHeight: style.lineHeight)
-                .foregroundStyle(isSelected ? style.selectedText : style.unselectedText)
+                .foregroundStyle(isSelected ? AnyShapeStyle(style.selectedText) : AnyShapeStyle(.unselected(style.unselectedText)))
                 .frame(maxWidth: style.horizontalPadding == nil ? .infinity : nil)
                 .padding(.vertical, style.verticalPadding)
                 .padding(.horizontal, style.horizontalPadding ?? 0)

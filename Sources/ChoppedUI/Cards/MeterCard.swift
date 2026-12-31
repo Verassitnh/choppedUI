@@ -26,7 +26,7 @@ public struct MeterCard: View {
                     Text(unit).geistMono(16, .medium, lineHeight: 20)
                 }
                 .foregroundStyle(CH.onAccent)
-                Text(caption).geist(12, .medium, lineHeight: 15).foregroundStyle(CH.onAccentSecondary)
+                Text(caption).geist(12, .medium, lineHeight: 15).foregroundStyle(.secondaryOnAccent)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
