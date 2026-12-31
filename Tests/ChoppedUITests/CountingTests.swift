@@ -28,6 +28,11 @@ import Testing
         #expect(TargetBars.heights(of: [0, 0], target: 0, height: 100) == [0, 0])
     }
 
+    @Test func anEmptyBarSaysSo() {
+        #expect(TargetBar(id: "1", label: "M", value: 0, valueText: "0", isSelected: false, spokenName: "Monday").spokenLabel == "Monday, nothing yet")
+        #expect(TargetBar(id: "1", label: "M", value: 3180, valueText: "3,180", isSelected: false).spokenLabel == "M, 3,180")
+    }
+
     @Test func gridLinesLandOnRoundValuesInsideTheRange() {
         #expect(TargetLineChart.gridValues(in: 171.5...175) == [172, 174])
         #expect(TargetLineChart.gridValues(in: 77.8...79.3) == [78, 78.5, 79])

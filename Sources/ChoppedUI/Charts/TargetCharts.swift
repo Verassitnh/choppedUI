@@ -6,14 +6,18 @@ public struct TargetBar: Identifiable {
     let value: Double
     let valueText: String
     let isSelected: Bool
+    let spokenName: String
 
-    public init(id: String, label: String, value: Double, valueText: String, isSelected: Bool) {
+    public init(id: String, label: String, value: Double, valueText: String, isSelected: Bool, spokenName: String? = nil) {
         self.id = id
         self.label = label
         self.value = value
         self.valueText = valueText
         self.isSelected = isSelected
+        self.spokenName = spokenName ?? label
     }
+
+    var spokenLabel: String { "\(spokenName), \(value > 0 ? valueText : "nothing yet")" }
 }
 
 public struct TargetBars: View {
@@ -69,9 +73,9 @@ public struct TargetBars: View {
                         }
                         .frame(maxWidth: .infinity)
                         .contentShape(Rectangle())
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(bar.spokenLabel)
                     }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(bar.label), \(bar.value > 0 ? bar.valueText : "nothing yet")")
                     .accessibilityAddTraits(bar.isSelected ? .isSelected : [])
                 }
             }
