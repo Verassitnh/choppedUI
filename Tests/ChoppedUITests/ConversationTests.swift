@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import ChoppedUI
 
@@ -30,11 +31,9 @@ import Testing
         #expect(BlurInText.wordsAtOnce(waiting: 300) == 10)
     }
 
-    @Test func theLoopNeverBreaksWhereItStartsOver() {
-        for step in 0..<100 {
-            let pieces = LoopLoader.pieces(at: Double(step) / 100)
-            #expect(abs(pieces.map { $0.upperBound - $0.lowerBound }.reduce(0, +) - LoopLoader.dash) < 1e-9)
-            #expect(pieces.allSatisfy { $0.lowerBound >= 0 && $0.upperBound <= 1 })
-        }
+    @Test func theShimmerStartsOverEveryTurn() {
+        let start = Date(timeIntervalSinceReferenceDate: 0)
+        #expect(ShimmerText.turn(start) == 0)
+        #expect(abs(ShimmerText.turn(start.addingTimeInterval(ShimmerText.duration * 2.5)) - 0.5) < 1e-9)
     }
 }

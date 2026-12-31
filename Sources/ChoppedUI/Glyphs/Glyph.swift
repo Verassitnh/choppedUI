@@ -8,7 +8,7 @@ public enum Glyph: String, CaseIterable, Identifiable, Sendable {
     case swap, play, cup, person
 
     case bowl, fork, shaker, sunrise, moon
-    case basket, calendar, camera, mic, search, link, plug, copy, bookmark, bookmarkFilled, pencil, redo
+    case basket, calendar, camera, mic, search, link, plug, copy, bookmark, bookmarkFilled, pencil, redo, menu
 
     public var id: String { rawValue }
 
@@ -58,6 +58,7 @@ public enum Glyph: String, CaseIterable, Identifiable, Sendable {
         case .bookmark: GlyphSpec([.path("M6.5 3.5h11v17L12 16.5l-5.5 4Z")])
         case .bookmarkFilled: GlyphSpec(fill: true, [.path("M6.5 2.5h11c0.6 0 1 0.4 1 1v17.9L12 17l-6.5 4.4V3.500c0-0.6 0.4-1 1-1Z")])
         case .pencil: GlyphSpec([.path("M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19Z"), .path("M13.500 7l3.500 3.500")])
+        case .menu: GlyphSpec([.path("M3.500 8.500h17M3.500 15.500h10.500")])
         case .redo: GlyphSpec([.path("M4 5v5h5M4.500 10C5.600 6.500 8.700 4 12.300 4 16.600 4 20 7.500 20 12s-3.400 8-7.700 8c-3.900 0-7.200-2.700-8-6")])
         case .swap: GlyphSpec(strokeWidth: 2.2, [.path("M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4")])
         case .play: GlyphSpec(viewBox: CGSize(width: 16, height: 18), fill: true,

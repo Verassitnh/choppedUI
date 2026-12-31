@@ -70,30 +70,48 @@ public struct CheckRow: View {
     let isOn: Bool
     let shape: CheckMark.Shape
     let accent: Color
+    let open: (() -> Void)?
     let toggle: () -> Void
 
-    public init(title: String, note: String? = nil, value: String, isOn: Bool, shape: CheckMark.Shape = .round, accent: Color, toggle: @escaping () -> Void) {
+    public init(title: String, note: String? = nil, value: String, isOn: Bool, shape: CheckMark.Shape = .round, accent: Color, open: (() -> Void)? = nil, toggle: @escaping () -> Void) {
         self.title = title
         self.note = note
         self.value = value
         self.isOn = isOn
         self.shape = shape
         self.accent = accent
+        self.open = open
         self.toggle = toggle
     }
 
     public var body: some View {
-        Button(action: toggle) {
-            HStack(spacing: 12) {
-                CheckMark(isOn: isOn, shape: shape, accent: accent)
-                RowLabel(title: title, note: note, value: value, isDimmed: isOn)
+        if let open {
+            HStack(spacing: 0) {
+                checking {
+                    CheckMark(isOn: isOn, shape: shape, accent: accent).padding(.trailing, 12).padding(.vertical, 4).frame(minHeight: 48).contentShape(Rectangle())
+                }
+                .accessibilityLabel(title)
+                Button(action: open) { label.padding(.vertical, 4).frame(minHeight: 48).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityHint("Shows what's in it")
             }
-            .padding(.vertical, 4)
-            .frame(minHeight: 48)
-            .contentShape(Rectangle())
+        } else {
+            checking {
+                HStack(spacing: 12) {
+                    CheckMark(isOn: isOn, shape: shape, accent: accent)
+                    label
+                }
+                .padding(.vertical, 4)
+                .frame(minHeight: 48)
+                .contentShape(Rectangle())
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isOn ? .isSelected : [])
-        .accessibilityValue(isOn ? "Checked" : "Not checked")
+    }
+
+    private var label: some View { RowLabel(title: title, note: note, value: value, isDimmed: isOn) }
+
+    private func checking(@ViewBuilder _ content: () -> some View) -> some View {
+        Button(action: toggle, label: content)
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isOn ? .isSelected : [])
+            .accessibilityValue(isOn ? "Checked" : "Not checked")
     }
 }

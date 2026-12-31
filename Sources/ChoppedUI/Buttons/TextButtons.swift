@@ -34,7 +34,7 @@ public struct LinkButton: View {
     let color: Color
     let action: () -> Void
 
-    public init(_ title: String, size: CGFloat = 14, color: Color = CH.textMuted, action: @escaping () -> Void) {
+    public init(_ title: String, size: CGFloat = 13, color: Color = CH.textMuted, action: @escaping () -> Void) {
         self.title = title
         self.size = size
         self.color = color
@@ -43,13 +43,15 @@ public struct LinkButton: View {
 
     public var body: some View {
         Button(action: action) {
-            Text(title)
-                .geist(size, .medium, lineHeight: 18)
+            Text(title.uppercased())
+                .geistMono(size, .medium, tracking: 0.08, lineHeight: 16)
                 .foregroundStyle(color)
+                .multilineTextAlignment(.leading)
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title)
     }
 }
 

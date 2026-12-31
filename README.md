@@ -62,10 +62,10 @@ List `tabs` in the order they appear. For a new icon, add a `TabGlyph` on the 24
 | `Cards` | `TrackerCardView`, `BreakCardView`, `TrackerBezel`, `IconTile`, `SegmentStrip`, `DrainStrip`, `MeterCard`, `CheckCard`, `CheckButton`, `ActionCard` |
 | `Charts` | `HeroTotal`, `ComparisonBars`, `ComparisonTable`, `TrendBars`, `GoalTrendBars`, `WeekStrip`, `DayBars`, `GoalCardView`, `GoalLineChart`, `Heatmap`, `StreakLanes`, `StreakBar`, `OutcomeRow`, `RankedBars`, `ProgressCapsule`, `StatColumns`, `HeroNumber`, `StackBar`, `TargetBars`, `TargetLineChart` |
 | `Sheets` | `.choppedSheet()`, `.edgeToEdgeSheet()`, `SheetHeader`, `SheetHeading`, `SheetGrabber`, `FeatureRow`, `FormGroup`, `FormRow`, `FormToggleRow`, `FormButtonRow`, `FormSectionTitle`, `FormNote` |
-| `TabBar` | `TabGlyph`, `TabLabel`, `TabCompletion`, `.choppedTabBar()` |
-| `Loaders` | `LoopLoader` |
+| `TabBar` | `TabGlyph`, `TabLabel`, `TabCompletion`, `.choppedTabBar()`, `FlatTabBar` |
+| `Loaders` | `ShimmerText` |
 | `Text` | `BlurInText`, `SectionLabel`, `EntryRow`, `EntryDayHeader`, `EmptyState`, `CheckRow`, `RowLabel`, `CheckMark`, `HoldTitle`, `HoldArea` |
-| `Surfaces` | `GlassSurface`, `LiveTimerText`, `TexturedSurface`, `TopPanel`, `SurfaceTone`, `GrainOverlay`, `.grainedBackground()` |
+| `Surfaces` | `GlassSurface`, `LiveTimerText`, `TexturedSurface`, `TopPanel`, `SurfaceTone`, `GrainOverlay`, `.grainedBackground()`, `BlurCover`, `GripOverlay`, `.liquidGlass(in:)` |
 
 ```swift
 import ChoppedUI
@@ -89,11 +89,24 @@ Large areas of color can carry a fine film grain, and solid headers a faint diam
 - `TexturedSurface(.indigo)` is the header surface: soft light from the top right, grip and grain. Clip it to the header's shape. It also comes in `.red`, or make a `SurfaceTone`.
 - `TopPanel(.indigo)` is the same surface reaching up under the status bar, with bottom corners that match the screen's own.
 
+### Text buttons
+
+`LinkButton` sets its title in Geist Mono capitals, 13 points with 0.08 tracking, like every text button in Chopped. Screen readers still get the title as you wrote it.
+
+### Glass, blur and a flat tab bar
+
+- `.liquidGlass(in: Capsule())` is real Liquid Glass on iOS 26 and later, and the older glass look before that.
+- `BlurCover(amount: 0.5)` blurs what's behind it by any amount from 0 to 1, so a blur can follow a finger.
+- `GripOverlay(strength: 0.3)` lays the diamond texture and grain over anything. Mask it to fade it out.
+- `FlatTabBar` is a small row of icons for a screen that hides the native tab bar, such as a chat.
+
+`CheckRow(open:)` splits the row: the check mark checks, and the rest opens.
+
 ### Text that streams in
 
 `BlurInText(text, isComplete: false)` shows text while it is still arriving. Each word fades in from 4 points of blur over 300 ms, at an even pace however the text arrives. It reads `**bold**` and lines that start with `- `. Pass `animates: false` for text that was already there, and use `onFinished` to bring in what follows. With Reduce Motion on, words only fade.
 
-`LoopLoader(size: 24)` is the loader to show until the first word: a line running around a figure eight. Its shape and timing are Loop from [loading.dev](https://loading.dev) by Jakub Krehel, [MIT licensed](Sources/ChoppedUI/Resources/Loop-MIT.txt).
+`ShimmerText("Thinking")` is what to show until the first word: the words themselves, with light passing over them. Say what is happening when you know, such as "Looking through your log".
 
 <img src="docs/images/conversation.png" width="260" alt="A reply whose last words are still coming into focus">
 

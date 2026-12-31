@@ -72,6 +72,24 @@ struct ScreenBottomCorners: Shape {
     }
 }
 
+public struct GripOverlay: View {
+    let strength: Double
+    @Environment(\.surfaceGrain) private var grain
+
+    public init(strength: Double = 1) { self.strength = strength }
+
+    public var body: some View {
+        if grain > 0 {
+            ZStack {
+                GripTexture().opacity(strength)
+                GrainOverlay()
+            }
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+        }
+    }
+}
+
 private struct GripTexture: View {
     var body: some View {
         ZStack {
